@@ -13,10 +13,10 @@ function getBacallaBaseUrl() {
   }
 
   if (API_URL.endsWith("/api")) {
-    return `${API_URL}/bacalla`;
+    return `${API_URL}/mascotas`;
   }
 
-  return `${API_URL}/api/bacalla`;
+  return `${API_URL}/api/mascotas`;
 }
 
 /**
@@ -32,10 +32,10 @@ function normalizeBacalla(raw) {
 
   return {
     id,
-    nom: raw?.nom ?? "Sense nom",
-    origen: raw?.origen ?? "Sense origen",
-    tipus: raw?.tipus ?? "Sense tipus",
-    descripcio: raw?.descripcio ?? "Sense descripcio",
+    nombre: raw?.nombre ?? "Sense nombre",
+    tipo: raw?.raza ?? "Sense raza",
+    raza: raw?.tipo ?? "Sense tipus",
+    foto: raw?.foto ?? "Sense foto",
   };
 }
 
@@ -60,7 +60,8 @@ function parseList(payload) {
  * @returns {Bacalla}
  */
 function parseSingle(payload) {
-  const candidate = payload?.dada ?? payload?.data ?? payload;
+  const candidate =
+    payload?.mascota ?? payload?.dada ?? payload?.data ?? payload;
   return normalizeBacalla(candidate);
 }
 
@@ -127,8 +128,28 @@ export const bacallaService = {
     const payload = await response.json();
     return parseSingle(payload);
   },
+
+  /**
+   *
+   * @param {string} id
+   * @returns {Promise<void>}
+   */
+
+  async delete(id) {
+    const response = await fetch(`${getBacallaBaseUrl()}/${id}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      const apiMessage = await readErrorMessage(response);
+      throw new Error(
+        apiMessage ?? `Error eliminando el id ${response.status}`,
+      );
+    }
+  },
 };
 
 export const getVarietats = () => bacallaService.getAll();
 export const getVarietatById = (id) => bacallaService.getById(id);
 export const createVarietat = (input) => bacallaService.create(input);
+export const eliminarMascota = (id) => bacallaService.delete(id);
