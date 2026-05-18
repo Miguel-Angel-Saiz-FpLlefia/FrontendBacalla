@@ -6,10 +6,10 @@ import { createVarietat } from "@/services/bacalla.service";
 import { CreateBacallaInput } from "@/types/bacalla";
 
 const initialFormData: CreateBacallaInput = {
-  nom: "",
-  origen: "",
-  tipus: "",
-  descripcio: "",
+  nombre: "",
+  tipo: "",
+  raza: "",
+  foto: "",
 };
 
 type FeedbackState =
@@ -46,10 +46,10 @@ export default function BacallaForm() {
 
     try {
       const created = await createVarietat({
-        nom: formData.nom.trim(),
-        origen: formData.origen.trim(),
-        tipus: formData.tipus.trim(),
-        descripcio: formData.descripcio.trim(),
+        nombre: formData.nombre.trim(),
+        tipo: formData.tipo.trim(),
+        raza: formData.raza.trim(),
+        foto: formData.foto.trim(),
       });
 
       setFormData(initialFormData);
@@ -72,11 +72,11 @@ export default function BacallaForm() {
   return (
     <form className="form-grid" onSubmit={onSubmit}>
       <div className="form-row">
-        <label htmlFor="nom">Nom de la varietat</label>
+        <label htmlFor="nombre">Nom de la mascota</label>
         <input
-          id="nom"
-          name="nom"
-          value={formData.nom}
+          id="nombre"
+          name="nombre"
+          value={formData.nombre}
           onChange={onFieldChange}
           placeholder="Exemple: Bacalla esqueixat"
           required
@@ -84,11 +84,11 @@ export default function BacallaForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="origen">Origen o regio</label>
+        <label htmlFor="tipo">Tipo de la mascota</label>
         <input
-          id="origen"
-          name="origen"
-          value={formData.origen}
+          id="tipo"
+          name="tipo"
+          value={formData.tipo}
           onChange={onFieldChange}
           placeholder="Exemple: Islandia"
           required
@@ -96,11 +96,11 @@ export default function BacallaForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="tipus">Tipus o presentacio</label>
+        <label htmlFor="raza">raza de la mascota</label>
         <input
-          id="tipus"
-          name="tipus"
-          value={formData.tipus}
+          id="raza"
+          name="raza"
+          value={formData.raza}
           onChange={onFieldChange}
           placeholder="Exemple: Salat"
           required
@@ -108,11 +108,11 @@ export default function BacallaForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="descripcio">Descripcio curta</label>
+        <label htmlFor="foto">Imagen de la mascota</label>
         <textarea
-          id="descripcio"
-          name="descripcio"
-          value={formData.descripcio}
+          id="foto"
+          name="foto"
+          value={formData.foto}
           onChange={onFieldChange}
           placeholder="Explica la varietat en una o dues frases"
           required

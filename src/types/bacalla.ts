@@ -1,9 +1,9 @@
 export type Bacalla = {
   id: string;
-  nom: string;
-  origen: string;
-  tipus: string;
-  descripcio: string;
+  nombre: string;
+  tipo: string;
+  raza: string;
+  foto: string;
 };
 
 export type CreateBacallaInput = Omit<Bacalla, "id">;

@@ -1,3 +1,7 @@
 .next
+<<<<<<< HEAD
 node_modules
 .env
+=======
+node_modules
+>>>>>>> e56fd05614b72d8b097a748a3af7fc81a31f14b5

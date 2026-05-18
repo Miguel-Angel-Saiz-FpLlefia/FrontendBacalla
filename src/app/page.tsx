@@ -2,6 +2,10 @@ import Link from "next/link";
 import { getVarietats } from "@/services/bacalla.service";
 import { Bacalla } from "@/types/bacalla";
 
+const hola = () => {
+  console.log("Hola has presionado!");
+};
+
 export default async function HomePage() {
   let varietats: Bacalla[] = [];
   let errorMessage: string | null = null;
@@ -19,11 +23,8 @@ export default async function HomePage() {
     <main className="page-shell">
       <header className="site-header">
         <div className="brand-block">
-          <h1>Cataleg de Bacalla</h1>
-          <p>
-            Llistat de varietats i presentacions de bacalla consumides a cuina i
-            comerc.
-          </p>
+          <h1>Cataleg de Mascotas</h1>
+          <p>Llistat de varietats i presentacions de mascotas.</p>
         </div>
 
         <nav className="nav-group" aria-label="Navegacio principal">
@@ -51,15 +52,16 @@ export default async function HomePage() {
         <section className="grid-cards">
           {varietats.map((item) => (
             <article key={item.id} className="data-card">
-              <h2>{item.nom}</h2>
+              <h2>{item.nombre}</h2>
               <div className="badge-row">
-                <span className="badge">{item.origen}</span>
-                <span className="badge">{item.tipus}</span>
+                <span className="badge">{item.tipo}</span>
+                <span className="badge">{item.raza}</span>
               </div>
-              <p className="inline-note">{item.descripcio}</p>
+              <p className="inline-note">{item.foto}</p>
               <Link href={`/bacalla/${item.id}`} className="cta-link">
                 Veure detall
               </Link>
+              <button>Eliminar</button>
             </article>
           ))}
         </section>

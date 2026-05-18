@@ -33,7 +33,7 @@ export default async function BacallaDetailPage({ params }: DetailPageProps) {
       </header>
 
       <section className="detail-panel">
-        <h2>{varietat.nom}</h2>
+        <h2>{varietat.nombre}</h2>
         <dl>
           <div>
             <dt>Identificador</dt>
@@ -41,18 +41,19 @@ export default async function BacallaDetailPage({ params }: DetailPageProps) {
           </div>
           <div>
             <dt>Origen</dt>
-            <dd>{varietat.origen}</dd>
+            <dd>{varietat.tipo}</dd>
           </div>
           <div>
             <dt>Tipus</dt>
-            <dd>{varietat.tipus}</dd>
+            <dd>{varietat.raza}</dd>
           </div>
           <div>
             <dt>Descripcio</dt>
-            <dd>{varietat.descripcio}</dd>
+            <dd>{varietat.foto}</dd>
           </div>
         </dl>
       </section>
+      <button>Eliminar Mascota</button>
     </main>
   );
 }
